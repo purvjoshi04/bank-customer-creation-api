@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:email="http://www.mulesoft.org/schema/mule/email"
+      xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+      http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+      http://www.mulesoft.org/schema/mule/email http://www.mulesoft.org/schema/mule/email/current/mule-email.xsd">
+    <email:smtp-config name="Email_SMTP" doc:name="Email SMTP">
+        <email:smtp-connection
+            host="${email.host}"
+            port="${email.port}"
+            user="${email.user}"
+            password="${email.password}">
+            <email:properties>
+                <email:property
+                    key="mail.smtp.starttls.enable"
+                    value="true"/>
+                <email:property
+                    key="mail.smtp.starttls.required"
+                    value="true"/>
+            </email:properties>
+        </email:smtp-connection>
+    </email:smtp-config>
+    <flow name="acc-create-emailFlow">
+        <logger level="INFO" message="Before sending email"/>
+        <email:send
+		    config-ref="Email_SMTP"
+		    fromAddress="${email.user}"
+		    subject="#['Congratulations! Account Created in ' ++ (attributes.queryParams.bank default 'our bank')]">
+			    <email:to-addresses>
+			        <email:to-address value="#[payload.mailId]" />
+			    </email:to-addresses>
+			    <email:body contentType="text/plain">
+			        <email:content><![CDATA[#[%dw 2.0
+output text/plain
+---
+"Hi " ++ (vars.customerName default "Customer") ++ ", your bank account has been created successfully with Account Number " ++ (vars.accountNum default "") ++ " with " ++ (attributes.queryParams.bank default "our bank")]]]></email:content>
+			    </email:body>
+		</email:send>
+        <logger level="INFO" message="After sending email"/>
+    </flow>
+</mule>

@@ -1,0 +1,18 @@
+# MuleSoft development secrets
+/src/main/resources/dev-config.yaml
+/bank-customer-creation-api/src/main/resources/dev-config.yaml
+
+# Maven build output
+target/*
+
+# Anypoint Studio generated files
+.tooling-project/
+
+# IDE files
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

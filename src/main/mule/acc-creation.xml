@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:snowflake="http://www.mulesoft.org/schema/mule/snowflake"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/snowflake http://www.mulesoft.org/schema/mule/snowflake/current/mule-snowflake.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<snowflake:snowflake-config name="Snowflake_Config" doc:name="Snowflake Config" doc:id="fe05e5d3-1853-4247-a46b-4d2756c50846" >
+		<snowflake:snowflake-connection accountName="${db.sfc.accountname}" warehouse="${db.sfc.warehouse}" database="${db.sfc.database}" schema="${db.sfc.schema}" user="${db.sfc.user}" password="${db.sfc.password}" role="${db.sfc.role}" />
+	</snowflake:snowflake-config>
+
+	<configuration-properties doc:name="Configuration properties" doc:id="4eceb8f9-f08b-410d-a1ea-d529e03a4b1a" file="dev-config.yaml" />
+	<flow name="acc-creationFlow" doc:id="65958999-8ab4-4612-85b6-95cb9d1976d2" >
+
+		<snowflake:select doc:name="Check existing account" config-ref="Snowflake_Config" target="existing">
+			<snowflake:sql><![CDATA[select custAccNum, bankName from BANK_PROJECT.BFS.BANK_TRANSACTIONS where custAccNum = :custAccNum and bankName = :bankName]]></snowflake:sql>
+			<snowflake:input-parameters><![CDATA[#[{
+				"custAccNum": payload.accountNum,
+				"bankName": attributes.queryParams.bank
+			}]]]></snowflake:input-parameters>
+		</snowflake:select>
+		<choice doc:name="Choice">
+			<when expression="#[!isEmpty(vars.existing)]">
+				<ee:transform doc:name="Already exists">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{ status: "Account for " ++ (vars.customerName default "") ++ " already exists." }]]></ee:set-payload>
+					</ee:message>
+					<ee:variables>
+						<ee:set-variable variableName="httpStatus"><![CDATA[409]]></ee:set-variable>
+					</ee:variables>
+				</ee:transform>
+			</when>
+			<otherwise>
+				<snowflake:insert doc:name="Insert" config-ref="Snowflake_Config" target="insertResult">
+					<snowflake:sql><![CDATA[insert into BANK_PROJECT.BFS.BANK_TRANSACTIONS (CUSTNAME, CUSTACCNUM, ATMPIN, BANKNAME, ACCOUNTTYPE, IFSCCODE, BRANCHNAME, TOTALBALANCE, TRANSACTIONTIMESTAMP, ACCOUNTSTATUS, WRONGPIN, MAILID, PHONENUMBER) values (:CUSTNAME, :CUSTACCNUM, :ATMPIN, :BANKNAME, :ACCOUNTTYPE, :IFSCCODE, :BRANCHNAME, :TOTALBALANCE, :TRANSACTIONTIMESTAMP, :ACCOUNTSTATUS, :WRONGPIN, :MAILID, :PHONENUMBER)]]></snowflake:sql>
+					<snowflake:input-parameters><![CDATA[#[{
+						"CUSTNAME": attributes.queryParams.customerName,
+						"CUSTACCNUM": payload.accountNum as String,
+						"ATMPIN": payload.atmPin as String,
+						"BANKNAME": attributes.queryParams.bank,
+						"ACCOUNTTYPE": attributes.queryParams.acctype,
+						"IFSCCODE": payload.ifscCode,
+						"BRANCHNAME": attributes.queryParams.branchName,
+						"TOTALBALANCE": payload.totalBalance default 0,
+						"TRANSACTIONTIMESTAMP": now() as String {format: "yyyy-MM-dd HH:mm:ss"},
+						"ACCOUNTSTATUS": "Active",
+						"WRONGPIN": 0,
+						"MAILID": payload.mailId,
+						"PHONENUMBER": payload.contact
+					}]]]></snowflake:input-parameters>
+				</snowflake:insert>
+				<flow-ref doc:name="Flow Reference" doc:id="3e93f3c8-5ac1-4cc4-86c5-d696d86dd1a0" name="acc-create-emailFlow" />
+				<ee:transform doc:name="Success">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{ status: "Account created successfully with account number " ++ (vars.accountNum default "") }]]></ee:set-payload>
+					</ee:message>
+					<ee:variables>
+						<ee:set-variable variableName="httpStatus"><![CDATA[201]]></ee:set-variable>
+					</ee:variables>
+				</ee:transform>
+			</otherwise>
+		</choice>
+	</flow>
+</mule>

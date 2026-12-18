@@ -1,0 +1,12 @@
+%dw 2.0
+
+type auto_4ff31168_7e06_4cd0_8f4d_aadb351be96c_Input_Payload = {
+  atmPin: String, 
+  depositAmount: Number, 
+  accountNum: String, 
+  contact: String, 
+  mailId: String, 
+  ifscCode: String, 
+  _?: Any
+}
+
