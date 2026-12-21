@@ -46,7 +46,6 @@
 						<applicationName>${project.artifactId}</applicationName>
 						<replicas>1</replicas>
 						<vCores>0.1</vCores>
-						<skipVerification>true</skipVerification>
 						<properties>
 							<http.port>8081</http.port>
 						</properties>
