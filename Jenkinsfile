@@ -19,13 +19,11 @@ pipeline {
                         if not exist src\\main\\resources mkdir src\\main\\resources
                         copy /Y "%APP_CONFIG%" src\\main\\resources\\dev-config.yaml
                         mvn -B clean package mule:deploy -DmuleDeploy ^
-                            "-Danypoint.client.id=%ANYPOINT_ID%" ^
-                            "-Danypoint.client.secret=%ANYPOINT_SECRET%" ^
-                            "-Dbusiness.group.id=%BG_ID%" ^
-                            "-Denv=%ENV_NAME%" ^
-                            -Ddeployment.region=ap-southeast-1 ^
-                            -Ddeployment.workers=1 ^
-                            -Ddeployment.workerType=MICRO
+                        "-Danypoint.client.id=%ANYPOINT_ID%" ^
+                        "-Danypoint.client.secret=%ANYPOINT_SECRET%" ^
+                        "-Dbusiness.group.id=%BG_ID%" ^
+                        "-Denv=%ENV_NAME%" ^
+                        "-Ddeployment.target=PASTE-TARGET-NAME-HERE"
                     '''
                 }
             }
