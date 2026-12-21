@@ -9,15 +9,14 @@ pipeline {
         stage('Deploy to CloudHub') {
             steps {
                 withCredentials([
-                    file(credentialsId: 'bank-dev-config',   variable: 'APP_CONFIG'),
-                    file(credentialsId: 'bank-dev-settings', variable: 'MVN_SETTINGS'),
+                    file(credentialsId: 'bank-dev-config', variable: 'APP_CONFIG'),
                     string(credentialsId: 'anypoint-client-id',     variable: 'ANYPOINT_ID'),
                     string(credentialsId: 'anypoint-client-secret', variable: 'ANYPOINT_SECRET')
                 ]) {
                     bat '''
                         if not exist src\\main\\resources mkdir src\\main\\resources
                         copy /Y "%APP_CONFIG%" src\\main\\resources\\dev-config.yaml
-                        mvn -B -s "%MVN_SETTINGS%" clean package mule:deploy -DmuleDeploy ^
+                        mvn -B clean package mule:deploy -DmuleDeploy ^
                             "-Danypoint.client.id=%ANYPOINT_ID%" ^
                             "-Danypoint.client.secret=%ANYPOINT_SECRET%" ^
                             -Denv=Sandbox ^
