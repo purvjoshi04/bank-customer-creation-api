@@ -23,7 +23,7 @@ pipeline {
                         "-Danypoint.client.secret=%ANYPOINT_SECRET%" ^
                         "-Dbusiness.group.id=%BG_ID%" ^
                         "-Denv=%ENV_NAME%" ^
-                        "-Ddeployment.target=PASTE-TARGET-NAME-HERE"
+                        "-Ddeployment.target=Cloudhub-US-East-2"
                     '''
                 }
             }
