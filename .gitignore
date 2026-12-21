@@ -1,6 +1,7 @@
 # MuleSoft development secrets
-/src/main/resources/dev-config.yaml
-/bank-customer-creation-api/src/main/resources/dev-config.yaml
+src/main/resources/dev-config.yaml
+settings-*.xml
+target/
 
 # Maven build output
 target/*
@@ -16,3 +17,8 @@ target/*
 # OS files
 .DS_Store
 Thumbs.db
+/target/
+
+.tooling-project
+.vscode/
+src/test/resources/embedded*/

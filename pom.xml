@@ -32,20 +32,22 @@
 						</sharedLibrary>
 					</sharedLibraries>
 					<cloudHubDeployment>
-					      <uri>https://anypoint.mulesoft.com</uri>
-					      <muleVersion>${properties.app.runtime}</muleVersion>
-					      <username>${anypoint.username}</username>
-					      <password>${anypoint.password}</password>
-					      <applicationName>${project.artifactId}</applicationName>
-					      <environment>${env}</environment>
-					      <region>${deployment.region}</region>
-					      <workers>${deployment.workers}</workers>
-					      <workerType>${deployment.workerType}</workerType>
-					      <ObjectStoreV2>true</ObjectStoreV2>
-					      <properties>
+					    <uri>https://anypoint.mulesoft.com</uri>
+					    <muleVersion>${app.runtime}</muleVersion>
+					    <connectedAppClientId>${anypoint.client.id}</connectedAppClientId>
+					    <connectedAppClientSecret>${anypoint.client.secret}</connectedAppClientSecret>
+					    <connectedAppGrantType>client_credentials</connectedAppGrantType>
+					    <applicationName>${project.artifactId}</applicationName>
+					    <environment>${env}</environment>
+					    <region>${deployment.region}</region>
+					    <workers>${deployment.workers}</workers>
+					    <workerType>${deployment.workerType}</workerType>
+					    <objectStoreV2>true</objectStoreV2>
+					    <properties>
 					        <http.port>8081</http.port>
-					      </properties>
-	   				</cloudHubDeployment>
+					    </properties>
+					</cloudHubDeployment>
+					<classifier>mule-application</classifier>
 				</configuration>
 			</plugin>
 		</plugins>
