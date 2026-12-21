@@ -33,23 +33,24 @@
 							<artifactId>snowflake-jdbc</artifactId>
 						</sharedLibrary>
 					</sharedLibraries>
-					<cloudHubDeployment>
+					<cloudhub2Deployment>
 						<uri>https://anypoint.mulesoft.com</uri>
+						<provider>MC</provider>
+						<environment>${env}</environment>
+						<target>${deployment.target}</target>
 						<muleVersion>${app.runtime}</muleVersion>
 						<connectedAppClientId>${anypoint.client.id}</connectedAppClientId>
 						<connectedAppClientSecret>${anypoint.client.secret}</connectedAppClientSecret>
 						<connectedAppGrantType>client_credentials</connectedAppGrantType>
 						<businessGroupId>${business.group.id}</businessGroupId>
 						<applicationName>${project.artifactId}</applicationName>
-						<environment>${env}</environment>
-						<region>${deployment.region}</region>
-						<workers>${deployment.workers}</workers>
-						<workerType>${deployment.workerType}</workerType>
-						<objectStoreV2>true</objectStoreV2>
+						<replicas>1</replicas>
+						<vCores>0.1</vCores>
+						<skipVerification>true</skipVerification>
 						<properties>
 							<http.port>8081</http.port>
 						</properties>
-					</cloudHubDeployment>
+					</cloudhub2Deployment>
 					<classifier>mule-application</classifier>
 				</configuration>
 			</plugin>
