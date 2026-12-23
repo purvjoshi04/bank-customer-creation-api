@@ -5,7 +5,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>52ceadce-6aaf-4a57-a7d5-83c8fe06986d</groupId>
 	<artifactId>bank-customer-creation-api</artifactId>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<packaging>mule-application</packaging>
 	<name>bank-customer-creation-api</name>
 	<properties>
