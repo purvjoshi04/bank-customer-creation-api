@@ -96,7 +96,7 @@
 		<repository>
 			<id>anypoint-exchange-v3</id>
 			<name>Anypoint Exchange</name>
-			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/PASTE-YOUR-BUSINESS-GROUP-ID/maven</url>
+			<url>https://maven.anypoint.mulesoft.com/api/v3/organizations/52ceadce-6aaf-4a57-a7d5-83c8fe06986d/maven</url>
 			<layout>default</layout>
 		</repository>
 	</distributionManagement>
