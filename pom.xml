@@ -11,7 +11,7 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<app.runtime>4.12.6</app.runtime>
+		<app.runtime>4.13.2</app.runtime>
 		<mule.maven.plugin.version>4.10.3</mule.maven.plugin.version>
 	</properties>
 	<build>
@@ -39,6 +39,7 @@
 						<environment>${env}</environment>
 						<target>${deployment.target}</target>
 						<muleVersion>${app.runtime}</muleVersion>
+						<releaseChannel>EDGE</releaseChannel>
 						<username>${anypoint.username}</username>
 						<password>${anypoint.password}</password>
 						<businessGroupId>${business.group.id}</businessGroupId>
