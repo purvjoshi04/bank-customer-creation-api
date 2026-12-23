@@ -18,7 +18,7 @@ pipeline {
                     bat '''
                         if not exist src\\main\\resources mkdir src\\main\\resources
                         copy /Y "%APP_CONFIG%" src\\main\\resources\\dev-config.yaml
-                        mvn -B clean package mule:deploy -DmuleDeploy ^
+                        mvn -B -s ci-settings.xml clean deploy -DmuleDeploy ^
                             "-Danypoint.username=%ANYPOINT_USER%" ^
                             "-Danypoint.password=%ANYPOINT_PASS%" ^
                             "-Dbusiness.group.id=%BG_ID%" ^
