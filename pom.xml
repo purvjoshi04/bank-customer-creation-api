@@ -39,9 +39,8 @@
 						<environment>${env}</environment>
 						<target>${deployment.target}</target>
 						<muleVersion>${app.runtime}</muleVersion>
-						<connectedAppClientId>${anypoint.client.id}</connectedAppClientId>
-						<connectedAppClientSecret>${anypoint.client.secret}</connectedAppClientSecret>
-						<connectedAppGrantType>client_credentials</connectedAppGrantType>
+						<username>${anypoint.username}</username>
+						<password>${anypoint.password}</password>
 						<businessGroupId>${business.group.id}</businessGroupId>
 						<applicationName>${project.artifactId}</applicationName>
 						<replicas>1</replicas>
