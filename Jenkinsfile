@@ -18,7 +18,14 @@ pipeline {
                     bat '''
                         if not exist src\\main\\resources mkdir src\\main\\resources
                         copy /Y "%APP_CONFIG%" src\\main\\resources\\dev-config.yaml
-                        mvn -B -s ci-settings.xml clean deploy -DmuleDeploy ^
+                        mvn -B -s ci-settings.xml clean deploy ^
+                            "-Danypoint.username=%ANYPOINT_USER%" ^
+                            "-Danypoint.password=%ANYPOINT_PASS%" ^
+                            "-Dbusiness.group.id=%BG_ID%" ^
+                            "-Denv=%ENV_NAME%" ^
+                            "-Ddeployment.target=Cloudhub-US-East-2"
+                        if errorlevel 1 exit /b 1
+                        mvn -B -s ci-settings.xml mule:deploy -DmuleDeploy ^
                             "-Danypoint.username=%ANYPOINT_USER%" ^
                             "-Danypoint.password=%ANYPOINT_PASS%" ^
                             "-Dbusiness.group.id=%BG_ID%" ^
