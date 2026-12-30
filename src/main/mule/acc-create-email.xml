@@ -16,9 +16,6 @@
                 <email:property
                     key="mail.smtp.starttls.enable"
                     value="true"/>
-                <email:property
-                    key="mail.smtp.starttls.required"
-                    value="true"/>
             </email:properties>
         </email:smtp-connection>
     </email:smtp-config>
